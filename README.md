@@ -1,0 +1,212 @@
+<h1 align="center">Cod4QoL</h1>
+
+<p align="center">
+  <b>Quality-of-life client mod for Call of Duty 4: Modern Warfare</b><br>
+  Retail 1.7 · CoD4X compatible · Separate launcher, so vanilla stays vanilla
+</p>
+
+<p align="center">
+  <img alt="Version" src="https://img.shields.io/badge/version-1.0-6aa84f">
+  <img alt="Platform" src="https://img.shields.io/badge/platform-Windows-0078d6">
+  <img alt="Architecture" src="https://img.shields.io/badge/arch-x86%20(32--bit)-555">
+  <img alt="Game" src="https://img.shields.io/badge/CoD4-1.7%20%2B%20CoD4X-2d2d2d">
+</p>
+
+---
+
+Cod4QoL adds modern display, image, performance and convenience options to Call of Duty 4. It runs as a separate
+launcher (`Cod4QoL.exe`) that starts the game and loads an in-game panel. **Nothing is installed into your game
+folder.** Starting `iw3mp.exe` the usual way gives you the plain, untouched game.
+
+## Contents
+
+- [Highlights](#highlights)
+- [Installation](#installation)
+- [Usage](#usage)
+- [Features](#features)
+- [Default hotkeys](#default-hotkeys)
+- [Configuration files](#configuration-files)
+- [Known issues and caveats](#known-issues-and-caveats)
+- [FAQ](#faq)
+- [Credits and licenses](#credits-and-licenses)
+
+## Highlights
+
+- **Borderless fullscreen** without the mouse tugging, plus exclusive fullscreen and windowed modes
+- **Render scale 50–200%** with AMD FSR 1 or bicubic upscaling, and supersampling above 100%
+- **AMD CAS sharpening** and color controls (saturation, vibrance, contrast, brightness, gamma)
+- **Precise FPS limiter** with 75/150/225 presets and the classic 125/250/333 caps, plus a low-latency mode
+- **Customizable FPS counter** with any installed font, outline, shadow, frame-time graph and a *Sticky FPS* mode for CodJumper
+- **Load any map with any mod**, usermaps included, with loading-screen previews and the mod's own game modes
+- **Server browser** with favorites and recent servers that remember names, maps and modes
+- **Controller support** for almost any gamepad through SDL3
+- **Profiles, hotkeys, autoexec and a config editor**, all in the game
+- **Launcher** for multiplayer, singleplayer or iw3sp_mod that follows the Windows light/dark theme
+
+## Installation
+
+1. Download the latest release and extract it anywhere. You need **both** items, side by side:
+
+   ```
+   Cod4QoL.exe        the launcher
+   Cod4QoL\           everything else
+       Cod4QoL.dll    the in-game part
+       SDL3.dll       controller support
+   ```
+
+2. Run `Cod4QoL.exe`.
+3. On first run, point it at your Call of Duty 4 folder (the one containing `iw3mp.exe`).
+
+That's it. Settings, profiles and logs are kept in the `Cod4QoL\` folder, not in the game folder.
+
+> **Requirements:** Windows 10 or 11, Call of Duty 4 patched to **1.7** (with or without CoD4X), DirectX 9 runtime.
+
+## Usage
+
+### Launcher
+
+| Tab | What you can do |
+|---|---|
+| **Play** | Choose multiplayer, singleplayer or iw3sp_mod. Pick a mod, map and game mode (a mod's own modes, such as CodJumper's `cj`, are read from its files). See the map's loading-screen preview. Pick a profile, or start vanilla. |
+| **Servers** | Browse CoD4X servers with filters and sorting. Keep favorites. See the last 10 servers you joined from any browser, with their remembered name, map, mode and players. |
+| **Maps & mods** | See your usermaps and mods with sizes. Find broken downloads. Delete to the Recycle Bin. |
+
+Join a server straight from the command line:
+
+```
+Cod4QoL.exe +connect 1.2.3.4:28960
+```
+
+### In game
+
+Press **Insert** to open the Cod4QoL panel. For the first 5 seconds after the game starts, a hint at the top of the
+screen reminds you of the key. You can turn the hint off in the panel.
+
+## Features
+
+### Display
+- Exclusive fullscreen, **borderless fullscreen** and windowed modes
+- Monitor refresh rate selection
+- **Render scale 50–200%**: AMD FSR 1 or bicubic upscaling below 100%, supersampled downscaling above 100%
+- Low-latency mode that keeps the CPU from running ahead of the GPU
+- Panel can switch between a window and fullscreen
+
+### Image
+- **AMD FidelityFX CAS** sharpening with a strength slider
+- Saturation, vibrance, contrast, brightness and gamma
+
+### Graphics
+- Presets from Low to Extreme
+- Detail sliders for LOD distance, textures, shadows and effects. Each slider says which direction looks better.
+- Ranges come live from the engine. Cheat-protected settings are shown as locked and unlock when the server allows cheats.
+
+### View / FOV
+- Field of view 65–130. Above 80 the panel warns that some servers may consider it cheating.
+- Gun position (`cg_gun_x/y/z`, cheat-protected)
+
+### Performance
+- Max FPS presets including **75, 150 and 225** through a high-resolution frame limiter
+- **FPS counter** options:
+  - any installed font
+  - outline size and shadow
+  - colors
+  - frame-time graph
+  - **Sticky FPS**, which shows the cap (125/250/333) while you're within 5% of it, for CodJumper players
+
+### Audio
+- Music on/off and music volume, applied instantly
+
+### Maps & mods
+- Start any stock map or usermap with any mod and its game modes
+- Loading-screen previews
+- Switching to a different mod restarts the game straight into the map, because CoD4 only reads `fs_game` at startup
+
+### Servers
+- Server browser using the CoD4X master servers, with the game's own cached list as a fallback
+- Favorites, and the 10 servers you joined most recently (from any browser, including the game's own)
+- Remembers each server's name, map, mode and players. These show immediately and are greyed out until the server answers.
+
+### Controller
+- Any controller SDL3 supports (Xbox, PlayStation, Switch Pro, generic) works as mouse and keyboard
+- Sensitivity, response curve, deadzone and remappable buttons
+- Defaults: **RB** throws a frag (`G`), **LB** throws a special grenade (`4`)
+
+### Game options
+- Player name, mouse sensitivity, invert, acceleration and volume
+- Key-bind editor
+
+### Everything else
+- **Profiles**: save and load named sets of settings
+- **Hotkeys**: rebind any Cod4QoL action
+- **Autoexec**: console commands that run every time the game starts
+- **Config editor**: edit any `.cfg` file (Cod4QoL, main, your profile, the current mod). It saves a backup and can run the file right away.
+
+## Default hotkeys
+
+| Key | Action |
+|---|---|
+| `Insert` | Open or close the Cod4QoL panel |
+| `F5` | Cycle the FPS cap (125 → 250 → 333) |
+| `F6` | Toggle CAS sharpening |
+| `F7` | Toggle the FPS counter |
+| `F8` | Toggle music |
+| *unbound* | Toggle color adjustments, next profile, panel fullscreen |
+
+Change them on the **Hotkeys** page.
+
+## Configuration files
+
+Everything lives in the `Cod4QoL\` folder next to the launcher:
+
+| File | Purpose |
+|---|---|
+| `Cod4QoL.ini` | All settings, favorites, recent servers and remembered server details |
+| `Cod4QoL.log` | Log, useful for bug reports |
+| `profiles\` | Saved profiles |
+| `autoexec.cfg` | Your console commands (optional) |
+| `cache.ini` | Remembered game modes of your mods |
+
+The only thing ever written into the game folder is an empty `Mods\cod4qol` folder. It is created only when you load a
+custom map without choosing a mod, because CoD4 refuses to load usermaps unless some mod is active.
+
+## Known issues and caveats
+
+- **Anti-cheat and server rules:** Cod4QoL is client-side and doesn't change gameplay, but it does load a DLL into the game. Test offline or on a private server first, and check the rules of the servers you play on. Some servers may consider a high FOV or changed gun position to be cheating; cheat-protected settings stay locked unless the server allows them.
+- **Antivirus:** the launcher may be flagged because it loads a DLL into another process. This is a false positive, and you can build from source to check.
+- **CoD4X updates:** if CoD4X updates itself and restarts the game, the restarted copy won't have Cod4QoL. Start it from the launcher again.
+- **Menu frame rate:** the main menu may stay around 60 FPS regardless of the cap. In-game FPS is not affected.
+- **Master servers:** if the CoD4X master servers don't answer, the browser falls back to the game's own cached server list.
+
+## FAQ
+
+**Does this change my game files?**
+No. Everything stays in the `Cod4QoL\` folder. The only exception is the empty `Mods\cod4qol` folder described above.
+
+**Can I still play without the mod?**
+Yes. Start `iw3mp.exe` directly, or use the vanilla option in the launcher.
+
+**Why does my custom map need a mod?**
+CoD4 won't load usermaps unless a mod is active. If you don't pick one, Cod4QoL uses its own empty helper mod.
+
+**My controller isn't detected.**
+Check that `SDL3.dll` is in the `Cod4QoL\` folder next to `Cod4QoL.dll`.
+
+**Where do I report a bug?**
+Open an issue and attach `Cod4QoL\Cod4QoL.log`.
+
+## Credits and licenses
+
+Cod4QoL uses the following open-source projects, all vendored in `third_party/`:
+
+| Project | License |
+|---|---|
+| [MinHook](https://github.com/TsudaKageyu/minhook) | BSD 2-Clause |
+| [Dear ImGui](https://github.com/ocornut/imgui) | MIT |
+| [miniz](https://github.com/richgel999/miniz) | MIT |
+| [SDL3](https://github.com/libsdl-org/SDL) | zlib |
+| [AMD FidelityFX CAS](https://github.com/GPUOpen-Effects/FidelityFX-CAS) | MIT |
+| [AMD FidelityFX FSR 1](https://github.com/GPUOpen-Effects/FidelityFX-FSR) | MIT |
+| [Anton font](https://fonts.google.com/specimen/Anton) (logo) | SIL Open Font License |
+
+Call of Duty is a trademark of Activision Publishing, Inc. Cod4QoL is a fan-made project and isn't affiliated with or
+endorsed by Activision or the CoD4X team.
