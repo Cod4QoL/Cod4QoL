@@ -1,8 +1,16 @@
+<p align="center">
+  <img src="assets/logo.png" alt="logo" width="160">
+</p>
+
 <h1 align="center">Cod4QoL</h1>
 
 <p align="center">
   <b>Quality-of-life client mod for Call of Duty 4: Modern Warfare</b><br>
   Retail 1.7 · CoD4X compatible · Separate launcher, so vanilla stays vanilla
+</p>
+
+<p align="center">
+  <img src="assets/screenshot.png" alt="Cod4QoL in game" width="900">
 </p>
 
 <p align="center">
