@@ -40,6 +40,9 @@ folder.** Starting `iw3mp.exe` the usual way gives you the plain, untouched game
 - **Load any map with any mod**, usermaps included, with loading-screen previews and the mod's own game modes
 - **Server browser** with favorites and recent servers that remember names, maps and modes
 - **Controller support** for almost any gamepad through SDL3
+- **Replacement HUD**: sharper, fully customizable ammo, minimap, crosshair, scoreboard, XP bar and more, laid out with an on-screen editor
+- **Replacement console** with colors, search, history and Tab completion for every command and dvar
+- **Panel themes**, from the classic olive to Midnight, Crimson or OLED black
 - **Profiles, hotkeys, autoexec and a config editor**, all in the game
 - **Launcher** for multiplayer, singleplayer or iw3sp_mod that follows the Windows light/dark theme
 
@@ -82,6 +85,8 @@ Cod4QoL.exe +connect 1.2.3.4:28960
 Press **Insert** to open the Cod4QoL panel. For the first 5 seconds after the game starts, a hint at the top of the
 screen reminds you of the key. You can turn the hint off in the panel.
 
+Press the key under **Esc** (`~`) to open the Cod4QoL console.
+
 ## Features
 
 ### Display
@@ -90,6 +95,8 @@ screen reminds you of the key. You can turn the hint off in the panel.
 - **Render scale 50–200%**: AMD FSR 1 or bicubic upscaling below 100%, supersampled downscaling above 100%
 - Low-latency mode that keeps the CPU from running ahead of the GPU
 - Panel can switch between a window and fullscreen
+- **Panel themes**: Olive, Light, Midnight, Graphite, Crimson, Amber, Violet, Arctic and OLED black, with your own accent color, panel opacity and corner rounding
+- **Main menu** button: leaves the server and returns to the main menu with no mod loaded, for when a server or mod leaves the game stuck
 
 ### Image
 - **AMD FidelityFX CAS** sharpening with a strength slider
@@ -103,6 +110,32 @@ screen reminds you of the key. You can turn the hint off in the panel.
 ### View / FOV
 - Field of view 65–130. Above 80 the panel warns that some servers may consider it cheating.
 - Gun position (`cg_gun_x/y/z`, cheat-protected)
+
+### Replacement HUD
+Swap the game's HUD for sharper versions you can move, resize and restyle. Each piece is switched on separately, and
+switching one off brings the game's own version straight back.
+
+- **Ammo**: three layouts, a clip bar (smooth or one segment per bullet), and low-ammo, reload and empty warnings that can pulse
+- **Weapon name**: shown for a few seconds after switching, or always
+- **Grenades**: frag and special counts with icons, side by side or stacked
+- **Minimap**: a larger, sharper compass map anywhere on screen. Circle, square or rounded, with zoom, icon size, border, background, north-up, and icons kept at the edge. It shows exactly what the game's compass would, and disappears when the server turns the compass off.
+- **Your own map pictures**: put `<mapname>.png` in `Cod4QoL\maps` and the minimap uses it
+- **Heading strip**: a compass strip (N, NE, E…) that sizes itself to the minimap, above or below it, with optional degree numbers
+- **Crosshair**: lines, lines + dot, dot, circle or T. It opens up with the game's spread, changes color over enemies, and only shows when the game shows its own (never while aiming down sights, in menus or during the pre-match countdown).
+- **Hitmarker** and **damage direction** indicators that appear and fade like the game's
+- **Score + timer**: your side's score against theirs (or against the leader in free-for-all) with the time left
+- **Scoreboard**: a cleaner Tab scoreboard with mode, map, time left and team totals, and score, kills, assists, deaths and ping for each player, with your row highlighted. Works with CoD4X's scoreboard and at the end of the round, and never shows over menus.
+- **XP bar**: progress through your level, with level numbers at each end and optional XP numbers
+- **Equipment**: night vision, C4, claymores, RPG and killstreak icons in a clean row, with the key each is bound to and the ammo left
+- **One font for the whole HUD** (any installed font), or a different one per piece
+- **Per piece**: position, size, opacity, colors, outline, shadow, background and fade-out speed
+- **On-screen editor** with snap-to-grid, plus **Reset positions** and **Reset sizes**
+- **Live preview**: while the HUD page is open, every piece you switch on is shown
+- **Style presets**: Clean, Boxed, Bold, Subtle and Amber
+- **HUD looks**: export and import whole HUD setups as shareable `.ini` files
+- **Per-mod HUD settings** that switch automatically with the running mod
+- **Keep the HUD up**: pieces stay on screen instead of fading out after a few seconds like the game's
+- Hides instantly when you pause, and in killcams, while dead and (optionally) in hardcore, like the game's own HUD
 
 ### Performance
 - Max FPS presets including **75, 150 and 225** through a high-resolution frame limiter
@@ -135,6 +168,14 @@ screen reminds you of the key. You can turn the hint off in the panel.
 - Player name, mouse sensitivity, invert, acceleration and volume
 - Key-bind editor
 
+### Console
+- Replaces the game's console on the key under Esc (on by default)
+- Game output with colors, search and optional timestamps
+- **Tab completion** for every command and dvar, showing its current value and description
+- Command history that's kept between sessions
+- Copy the output, or save it to a file
+- Adjustable height, opacity and text size. Switch it off to get the game's console back.
+
 ### Everything else
 - **Profiles**: save and load named sets of settings
 - **Hotkeys**: rebind any Cod4QoL action
@@ -150,6 +191,7 @@ screen reminds you of the key. You can turn the hint off in the panel.
 | `F6` | Toggle CAS sharpening |
 | `F7` | Toggle the FPS counter |
 | `F8` | Toggle music |
+| `~` (key under Esc) | Open or close the Cod4QoL console |
 | *unbound* | Toggle color adjustments, next profile, panel fullscreen |
 
 Change them on the **Hotkeys** page.
@@ -165,6 +207,10 @@ Everything lives in the `Cod4QoL\` folder next to the launcher:
 | `profiles\` | Saved profiles |
 | `autoexec.cfg` | Your console commands (optional) |
 | `cache.ini` | Remembered game modes of your mods |
+| `hud\` | Exported HUD looks |
+| `maps\` | Your own minimap pictures (`<mapname>.png`) |
+| `console\` | Saved console output |
+| `console_history.txt` | Your console command history |
 
 The only thing ever written into the game folder is an empty `Mods\cod4qol` folder. It is created only when you load a
 custom map without choosing a mod, because CoD4 refuses to load usermaps unless some mod is active.
@@ -175,6 +221,7 @@ custom map without choosing a mod, because CoD4 refuses to load usermaps unless 
 - **Antivirus:** the launcher may be flagged because it loads a DLL into another process. This is a false positive, and you can build from source to check.
 - **CoD4X updates:** if CoD4X updates itself and restarts the game, the restarted copy won't have Cod4QoL. Start it from the launcher again.
 - **Menu frame rate:** the main menu may stay around 60 FPS regardless of the cap. In-game FPS is not affected.
+- **Replacement HUD and mods:** the replacement HUD is built around the stock HUD. Mods that replace the HUD with their own may show both, or hide pieces the replacement relies on. Switch off any piece that misbehaves and the game's version comes straight back, or give that mod its own HUD settings.
 - **Master servers:** if the CoD4X master servers don't answer, the browser falls back to the game's own cached server list.
 
 ## FAQ
