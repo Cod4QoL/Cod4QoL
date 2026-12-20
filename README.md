@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-1.0-6aa84f">
+  <img alt="Version" src="https://img.shields.io/badge/version-1.2-6aa84f">
   <img alt="Platform" src="https://img.shields.io/badge/platform-Windows-0078d6">
   <img alt="Architecture" src="https://img.shields.io/badge/arch-x86%20(32--bit)-555">
   <img alt="Game" src="https://img.shields.io/badge/CoD4-1.7%20%2B%20CoD4X-2d2d2d">
