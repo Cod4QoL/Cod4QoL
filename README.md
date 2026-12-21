@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="logo.png" alt="logo" width="160">
+  <img alt="Cod4QoL" src="logo.png" width="420">
 </p>
 
 <h1 align="center">Cod4QoL</h1>
@@ -10,11 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="screenshot.png" alt="Cod4QoL in game" width="900">
-</p>
-
-<p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-1.2-6aa84f">
+  <img alt="Version" src="https://img.shields.io/badge/version-1.3-6aa84f">
   <img alt="Platform" src="https://img.shields.io/badge/platform-Windows-0078d6">
   <img alt="Architecture" src="https://img.shields.io/badge/arch-x86%20(32--bit)-555">
   <img alt="Game" src="https://img.shields.io/badge/CoD4-1.7%20%2B%20CoD4X-2d2d2d">
@@ -25,6 +21,10 @@
 Cod4QoL adds modern display, image, performance and convenience options to Call of Duty 4. It runs as a separate
 launcher (`Cod4QoL.exe`) that starts the game and loads an in-game panel. **Nothing is installed into your game
 folder.** Starting `iw3mp.exe` the usual way gives you the plain, untouched game.
+
+<p align="center">
+  <img alt="Cod4QoL in game: replacement HUD and the Cod4QoL panel" src="screenshot.png" width="900">
+</p>
 
 ## Contents
 
@@ -42,7 +42,7 @@ folder.** Starting `iw3mp.exe` the usual way gives you the plain, untouched game
 
 - **Borderless fullscreen** without the mouse tugging, plus exclusive fullscreen and windowed modes
 - **Render scale 50–200%** with AMD FSR 1 or bicubic upscaling, and supersampling above 100%
-- **AMD CAS sharpening** and color controls (saturation, vibrance, contrast, brightness, gamma)
+- **Sharpening** (AMD CAS, AMD RCAS, LumaSharpen or unsharp mask) and color controls (saturation, vibrance, contrast, brightness, gamma)
 - **Precise FPS limiter** with 75/150/225 presets and the classic 125/250/333 caps, plus a low-latency mode
 - **Customizable FPS counter** with any installed font, outline, shadow, frame-time graph and a *Sticky FPS* mode for CodJumper
 - **Load any map with any mod**, usermaps included, with loading-screen previews and the mod's own game modes
@@ -107,12 +107,14 @@ Press the key under **Esc** (`~`) to open the Cod4QoL console.
 - **Main menu** button: leaves the server and returns to the main menu with no mod loaded, for when a server or mod leaves the game stuck
 
 ### Image
-- **AMD FidelityFX CAS** sharpening with a strength slider
+- **Sharpening** with four methods: **AMD FidelityFX CAS**, **AMD RCAS** (FSR 1's sharpener), **LumaSharpen** and **unsharp mask**. Strength for all of them, plus radius, a limit against halos, a threshold that leaves noise and grain alone, and brightness-only sharpening where the method supports them. "Show only the sharpening" helps with tuning.
 - Saturation, vibrance, contrast, brightness and gamma
+- **Screen effects**: color looks (warm, cold, vivid, faded, black and white, sepia, night) with a strength slider, vignette and film grain
 
 ### Graphics
-- Presets from Low to Extreme
+- Presets from Low to Extreme, plus **Competitive** (clear visibility: no depth of field, glow, distortion, smoke clouds or shadows, with sharp textures) and **Max FPS**
 - Detail sliders for LOD distance, textures, shadows and effects. Each slider says which direction looks better.
+- More options: ragdolls, blood, normal maps, soft particles, dynamic lights, showing your weapon, MSAA and VSync
 - Ranges come live from the engine. Cheat-protected settings are shown as locked and unlock when the server allows cheats.
 
 ### View / FOV
@@ -126,15 +128,15 @@ switching one off brings the game's own version straight back.
 - **Ammo**: three layouts, a clip bar (smooth or one segment per bullet), and low-ammo, reload and empty warnings that can pulse
 - **Weapon name**: shown for a few seconds after switching, or always
 - **Grenades**: frag and special counts with icons, side by side or stacked
-- **Minimap**: a larger, sharper compass map anywhere on screen. Circle, square or rounded, with zoom, icon size, border, background, north-up, and icons kept at the edge. It shows exactly what the game's compass would, and disappears when the server turns the compass off.
+- **Minimap**: a larger, sharper compass map anywhere on screen. Circle, square or rounded, with zoom, icon size, border, background, north-up, and icons kept at the edge. It shows exactly what the game's compass would: it disappears when the server turns the compass off, and keeps the map hidden until a UAV on servers that do the same.
 - **Your own map pictures**: put `<mapname>.png` in `Cod4QoL\maps` and the minimap uses it
 - **Heading strip**: a compass strip (N, NE, E…) that sizes itself to the minimap, above or below it, with optional degree numbers
 - **Crosshair**: lines, lines + dot, dot, circle or T. It opens up with the game's spread, changes color over enemies, and only shows when the game shows its own (never while aiming down sights, in menus or during the pre-match countdown).
 - **Hitmarker** and **damage direction** indicators that appear and fade like the game's
 - **Score + timer**: your side's score against theirs (or against the leader in free-for-all) with the time left
-- **Scoreboard**: a cleaner Tab scoreboard with mode, map, time left and team totals, and score, kills, assists, deaths and ping for each player, with your row highlighted. Works with CoD4X's scoreboard and at the end of the round, and never shows over menus.
+- **Scoreboard**: a cleaner Tab scoreboard with mode, map name (the proper name, such as Winter Crash), time left and team totals, and score, kills, assists, deaths and ping for each player, with your row highlighted. Works with CoD4X's scoreboard and at the end of the round, and never shows over menus.
 - **XP bar**: progress through your level, with level numbers at each end and optional XP numbers
-- **Equipment**: night vision, C4, claymores, RPG and killstreak icons in a clean row, with the key each is bound to and the ammo left
+- **Equipment**: night vision, C4, claymores, RPG and killstreak icons in a clean row, with the key each is bound to and the ammo left, highlighted while in use (night vision on, holding the RPG...)
 - **One font for the whole HUD** (any installed font), or a different one per piece
 - **Per piece**: position, size, opacity, colors, outline, shadow, background and fade-out speed
 - **On-screen editor** with snap-to-grid, plus **Reset positions** and **Reset sizes**
@@ -144,6 +146,12 @@ switching one off brings the game's own version straight back.
 - **Per-mod HUD settings** that switch automatically with the running mod
 - **Keep the HUD up**: pieces stay on screen instead of fading out after a few seconds like the game's
 - Hides instantly when you pause, and in killcams, while dead and (optionally) in hardcore, like the game's own HUD
+
+**For CodJumpers** (off by default, shown in hardcore too):
+- **Speedometer**: horizontal speed in units per second with a speed bar, plus your peak and best
+- **Jump stats**: height and distance of your last jump and your best this map
+- **Keys**: W A S D, jump and crouch lighting up as you press them, going by your binds
+- **Position and angles**: X/Y/Z and yaw/pitch for lining up jumps
 
 ### Performance
 - Max FPS presets including **75, 150 and 225** through a high-resolution frame limiter
@@ -182,7 +190,10 @@ switching one off brings the game's own version straight back.
 - **Tab completion** for every command and dvar, showing its current value and description
 - Command history that's kept between sessions
 - Copy the output, or save it to a file
-- Adjustable height, opacity and text size. Switch it off to get the game's console back.
+- Dock it to the top, bottom, left or right of the screen, or use it as a floating window you can move and resize
+- Your own font, text size, opacity, background, text and accent colors
+- **Separate window**: the console in its own Windows window (great on a second monitor), with colors, search, history and Tab completion
+- Switch it off to get the game's console back.
 
 ### Everything else
 - **Profiles**: save and load named sets of settings
@@ -196,7 +207,7 @@ switching one off brings the game's own version straight back.
 |---|---|
 | `Insert` | Open or close the Cod4QoL panel |
 | `F5` | Cycle the FPS cap (125 → 250 → 333) |
-| `F6` | Toggle CAS sharpening |
+| `F6` | Toggle sharpening |
 | `F7` | Toggle the FPS counter |
 | `F8` | Toggle music |
 | `~` (key under Esc) | Open or close the Cod4QoL console |
