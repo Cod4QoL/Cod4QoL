@@ -1,5 +1,5 @@
 <p align="center">
-  <img alt="Cod4QoL" src="logo.png" width="420">
+
 </p>
 
 <h1 align="center">Cod4QoL</h1>
