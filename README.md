@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-1.3-6aa84f">
+  <img alt="Version" src="https://img.shields.io/badge/version-1.6-6aa84f">
   <img alt="Platform" src="https://img.shields.io/badge/platform-Windows-0078d6">
   <img alt="Architecture" src="https://img.shields.io/badge/arch-x86%20(32--bit)-555">
   <img alt="Game" src="https://img.shields.io/badge/CoD4-1.7%20%2B%20CoD4X-2d2d2d">
@@ -23,7 +23,7 @@ launcher (`Cod4QoL.exe`) that starts the game and loads an in-game panel. **Noth
 folder.** Starting `iw3mp.exe` the usual way gives you the plain, untouched game.
 
 <p align="center">
-  <img alt="Cod4QoL in game: replacement HUD and the Cod4QoL panel" src="screenshot.png" width="900">
+  <img alt="Cod4QoL in game with the replacement HUD: minimap, crosshair, score, equipment, XP bar and ammo" src="mainscreenshot.png" width="900">
 </p>
 
 ## Contents
@@ -44,12 +44,13 @@ folder.** Starting `iw3mp.exe` the usual way gives you the plain, untouched game
 - **Render scale 50–200%** with AMD FSR 1 or bicubic upscaling, and supersampling above 100%
 - **Sharpening** (AMD CAS, AMD RCAS, LumaSharpen or unsharp mask) and color controls (saturation, vibrance, contrast, brightness, gamma)
 - **Precise FPS limiter** with 75/150/225 presets and the classic 125/250/333 caps, plus a low-latency mode
-- **Customizable FPS counter** with any installed font, outline, shadow, frame-time graph and a *Sticky FPS* mode for CodJumper
+- **Customizable FPS counter** with any installed font, your own PNG background, outline, shadow, frame-time graph and a *Sticky FPS* mode for CodJumper
 - **Load any map with any mod**, usermaps included, with loading-screen previews and the mod's own game modes
 - **Server browser** with favorites and recent servers that remember names, maps and modes
 - **Controller support** for almost any gamepad through SDL3
-- **Replacement HUD**: sharper, fully customizable ammo, minimap, crosshair, scoreboard, XP bar and more, laid out with an on-screen editor
-- **Replacement console** with colors, search, history and Tab completion for every command and dvar
+- **Replacement HUD**: sharper, fully customizable ammo, minimap, crosshair, kill feed, scoreboard, XP bar and more, laid out with an on-screen editor
+- **Replacement console** with colors, search, history and Tab completion for every command and dvar, plus a searchable **chat log**
+- **CodJumper tools**: speedometer, jump stats, key display, a clock with splits, a loads counter and a CGaz strafe helper
 - **Panel themes**, from the classic olive to Midnight, Crimson or OLED black
 - **Profiles, hotkeys, autoexec and a config editor**, all in the game
 - **Launcher** for multiplayer, singleplayer or iw3sp_mod that follows the Windows light/dark theme
@@ -70,6 +71,9 @@ folder.** Starting `iw3mp.exe` the usual way gives you the plain, untouched game
 
 That's it. Settings, profiles and logs are kept in the `Cod4QoL\` folder, not in the game folder.
 
+**Updating:** click **Check for Updates** in the launcher to open this page, download the latest release and extract it over
+your current installation. Your settings and profiles are kept.
+
 > **Requirements:** Windows 10 or 11, Call of Duty 4 patched to **1.7** (with or without CoD4X), DirectX 9 runtime.
 
 ## Usage
@@ -78,7 +82,7 @@ That's it. Settings, profiles and logs are kept in the `Cod4QoL\` folder, not in
 
 | Tab | What you can do |
 |---|---|
-| **Play** | Choose multiplayer, singleplayer or iw3sp_mod. Pick a mod, map and game mode (a mod's own modes, such as CodJumper's `cj`, are read from its files). See the map's loading-screen preview. Pick a profile, or start vanilla. |
+| **Play** | Choose multiplayer, singleplayer or iw3sp_mod. Pick a mod, map and game mode (a mod's own modes, such as CodJumper's `cj`, are read from its files). See the map's loading-screen preview, or start vanilla. |
 | **Servers** | Browse CoD4X servers with filters and sorting. Keep favorites. See the last 10 servers you joined from any browser, with their remembered name, map, mode and players. |
 | **Maps & mods** | See your usermaps and mods with sizes. Find broken downloads. Delete to the Recycle Bin. |
 
@@ -102,9 +106,10 @@ Press the key under **Esc** (`~`) to open the Cod4QoL console.
 - Monitor refresh rate selection
 - **Render scale 50–200%**: AMD FSR 1 or bicubic upscaling below 100%, supersampled downscaling above 100%
 - Low-latency mode that keeps the CPU from running ahead of the GPU
-- Panel can switch between a window and fullscreen
+- Maximize / restore button next to the panel's X (or double-click the title bar)
 - **Panel themes**: Olive, Light, Midnight, Graphite, Crimson, Amber, Violet, Arctic and OLED black, with your own accent color, panel opacity and corner rounding
 - **Main menu** button: leaves the server and returns to the main menu with no mod loaded, for when a server or mod leaves the game stuck
+- **Servers** and **Maps & mods** right under it
 
 ### Image
 - **Sharpening** with four methods: **AMD FidelityFX CAS**, **AMD RCAS** (FSR 1's sharpener), **LumaSharpen** and **unsharp mask**. Strength for all of them, plus radius, a limit against halos, a threshold that leaves noise and grain alone, and brightness-only sharpening where the method supports them. "Show only the sharpening" helps with tuning.
@@ -128,14 +133,16 @@ switching one off brings the game's own version straight back.
 - **Ammo**: three layouts, a clip bar (smooth or one segment per bullet), and low-ammo, reload and empty warnings that can pulse
 - **Weapon name**: shown for a few seconds after switching, or always
 - **Grenades**: frag and special counts with icons, side by side or stacked
-- **Minimap**: a larger, sharper compass map anywhere on screen. Circle, square or rounded, with zoom, icon size, border, background, north-up, and icons kept at the edge. It shows exactly what the game's compass would: it disappears when the server turns the compass off, and keeps the map hidden until a UAV on servers that do the same.
+- **Minimap**: a larger, sharper compass map anywhere on screen. Circle, square or rounded, with zoom, icon size, border, background, north-up, and icons kept at the edge. **Sharp icons**: crisp drawn arrows for you and your team and dots for enemies. Optionally, a key (M) enlarges it in the middle of the screen: hold it, or tap to keep it up. It shows exactly what the game's compass would: it disappears when the server turns the compass off, and keeps the map hidden until a UAV on servers that do the same.
 - **Your own map pictures**: put `<mapname>.png` in `Cod4QoL\maps` and the minimap uses it
+- **Your own icon pictures**: put `<icon name>.png` in `Cod4QoL\icons` to replace any compass icon (the minimap settings list the names)
 - **Heading strip**: a compass strip (N, NE, E…) that sizes itself to the minimap, above or below it, with optional degree numbers
-- **Crosshair**: lines, lines + dot, dot, circle or T. It opens up with the game's spread, changes color over enemies, and only shows when the game shows its own (never while aiming down sights, in menus or during the pre-match countdown).
+- **Crosshair**: lines, lines + dot, dot, circle, T, or **your own PNG** (`Cod4QoL\crosshairs`). It opens up with the game's spread, changes color over enemies, and only shows when the game shows its own (never while aiming down sights, in menus or during the pre-match countdown).
 - **Hitmarker** and **damage direction** indicators that appear and fade like the game's
 - **Score + timer**: your side's score against theirs (or against the leader in free-for-all) with the time left
 - **Scoreboard**: a cleaner Tab scoreboard with mode, map name (the proper name, such as Winter Crash), time left and team totals, and score, kills, assists, deaths and ping for each player, with your row highlighted. Works with CoD4X's scoreboard and at the end of the round, and never shows over menus.
 - **XP bar**: progress through your level, with level numbers at each end and optional XP numbers
+- **Kill feed**: who killed who with the weapon's icon, newest at the bottom, teammates and enemies in their own colors and your kills outlined. Lines, how long they stay and the icon size are up to you.
 - **Equipment**: night vision, C4, claymores, RPG and killstreak icons in a clean row, with the key each is bound to and the ammo left, highlighted while in use (night vision on, holding the RPG...)
 - **One font for the whole HUD** (any installed font), or a different one per piece
 - **Per piece**: position, size, opacity, colors, outline, shadow, background and fade-out speed
@@ -150,8 +157,11 @@ switching one off brings the game's own version straight back.
 **For CodJumpers** (off by default, shown in hardcore too):
 - **Speedometer**: horizontal speed in units per second with a speed bar, plus your peak and best
 - **Jump stats**: height and distance of your last jump and your best this map
-- **Keys**: W A S D, jump and crouch lighting up as you press them, going by your binds
+- **Keys**: W A S D, jump and crouch (and optionally fire and aim) lighting up as you press them, going by your binds. Letters, arrows or the keys you've actually bound, with your own key size, gap, corners, border, colors and released-key opacity; crouch lights up while you're crouched or prone
 - **Position and angles**: X/Y/Z and yaw/pitch for lining up jumps
+- **Clock**: start / pause, split and reset from hotkeys (or start by itself when you move). Splits show how far ahead or behind you are against your best run on the map, which is kept between sessions.
+- **Loads**: how many times you've loaded your position on the map. Uses the mod's own count when it shows one (and hides theirs), otherwise counts loads itself
+- **Strafe helper (CGaz)**: a bar lined up with your view showing where to aim to gain speed fastest, for the keys you're holding and your FPS
 
 ### Performance
 - Max FPS presets including **75, 150 and 225** through a high-resolution frame limiter
@@ -160,10 +170,12 @@ switching one off brings the game's own version straight back.
   - outline size and shadow
   - colors
   - frame-time graph
-  - **Sticky FPS**, which shows the cap (125/250/333) while you're within 5% of it, for CodJumper players
+  - your own PNG picture as the background (`Cod4QoL\backgrounds`), with opacity and padding
+  - **Sticky FPS**, which shows your `com_maxfps` (125/250/333...) while you're running at it, and switches straight to the new cap when you change it, for CodJumper players
 
 ### Audio
 - Music on/off and music volume, applied instantly
+- **Volume per sound channel**: weapons, effects and world, voices, announcer and menu sounds, plus every single channel the game has. Shellshock and holding your breath still work on top.
 
 ### Maps & mods
 - Start any stock map or usermap with any mod and its game modes
@@ -195,8 +207,19 @@ switching one off brings the game's own version straight back.
 - **Separate window**: the console in its own Windows window (great on a second monitor), with colors, search, history and Tab completion
 - Switch it off to get the game's console back.
 
+### Chat log
+- Every chat line from the servers you play on, with the time and server, on its own panel page (a hotkey opens it)
+- Search, team-chat filter, copy, and a daily file in `Cod4QoL\chat`
+
 ### Everything else
-- **Profiles**: save and load named sets of settings
+- **Profiles**: save and load named sets of settings: display, image, screen effects, graphics, HUD, FPS, audio, controller, hotkeys, panel, console and more
+- **Unsaved changes warning**: when your settings differ from the profile you're using, the panel shows it with **Save** and **Discard** buttons, and loading another profile asks first
+- **Friends**: add friends straight from the list of players on your server (Servers > Players here), or from a server's player list before you join. See where they're playing, and get told when they come online.
+- **Play with friends**: host a game from the panel (map, mod, mode, password, players). It opens your router's port (UPnP), lists the internet, LAN and VPN addresses friends can use, and makes a short invite code. Friends paste the code to join.
+- **Classes**: save your create-a-class setups (per mod) and put them back in any custom slot
+- **Playtime**: this session and in total, in the panel and the launcher
+- **Per-mod settings**: pick a profile for each mod (and one for no mod) and it loads by itself whenever that mod is running. The game starts with the last settings you used, or your no-mod profile if you set one
+- **Update check**: the launcher tells you when a newer release is on GitHub
 - **Hotkeys**: rebind any Cod4QoL action
 - **Autoexec**: console commands that run every time the game starts
 - **Config editor**: edit any `.cfg` file (Cod4QoL, main, your profile, the current mod). It saves a backup and can run the file right away.
@@ -211,7 +234,8 @@ switching one off brings the game's own version straight back.
 | `F7` | Toggle the FPS counter |
 | `F8` | Toggle music |
 | `~` (key under Esc) | Open or close the Cod4QoL console |
-| *unbound* | Toggle color adjustments, next profile, panel fullscreen |
+| `M` | Enlarge the minimap, when that option is on |
+| *unbound* | Toggle color adjustments, next profile, panel fullscreen, CJ clock start / pause, split and reset, open the chat log |
 
 Change them on the **Hotkeys** page.
 
@@ -227,6 +251,10 @@ Everything lives in the `Cod4QoL\` folder next to the launcher:
 | `autoexec.cfg` | Your console commands (optional) |
 | `cache.ini` | Remembered game modes of your mods |
 | `hud\` | Exported HUD looks |
+| `backgrounds\` | Pictures for the FPS counter background |
+| `crosshairs\` | PNG crosshairs |
+| `icons\` | Your own compass icons (`<icon name>.png`) |
+| `chat\` | Chat logs, one file per day |
 | `maps\` | Your own minimap pictures (`<mapname>.png`) |
 | `console\` | Saved console output |
 | `console_history.txt` | Your console command history |
@@ -237,7 +265,6 @@ custom map without choosing a mod, because CoD4 refuses to load usermaps unless 
 ## Known issues and caveats
 
 - **Anti-cheat and server rules:** Cod4QoL is client-side and doesn't change gameplay, but it does load a DLL into the game. Test offline or on a private server first, and check the rules of the servers you play on. Some servers may consider a high FOV or changed gun position to be cheating; cheat-protected settings stay locked unless the server allows them.
-- **Antivirus:** the launcher may be flagged because it loads a DLL into another process. This is a false positive, and you can build from source to check.
 - **CoD4X updates:** if CoD4X updates itself and restarts the game, the restarted copy won't have Cod4QoL. Start it from the launcher again.
 - **Menu frame rate:** the main menu may stay around 60 FPS regardless of the cap. In-game FPS is not affected.
 - **Replacement HUD and mods:** the replacement HUD is built around the stock HUD. Mods that replace the HUD with their own may show both, or hide pieces the replacement relies on. Switch off any piece that misbehaves and the game's version comes straight back, or give that mod its own HUD settings.
