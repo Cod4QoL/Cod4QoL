@@ -1,7 +1,3 @@
-<p align="center">
-
-</p>
-
 <h1 align="center">Cod4QoL</h1>
 
 <p align="center">
@@ -10,7 +6,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-1.6-6aa84f">
+  <img alt="Version" src="https://img.shields.io/badge/version-1.7-6aa84f">
   <img alt="Platform" src="https://img.shields.io/badge/platform-Windows-0078d6">
   <img alt="Architecture" src="https://img.shields.io/badge/arch-x86%20(32--bit)-555">
   <img alt="Game" src="https://img.shields.io/badge/CoD4-1.7%20%2B%20CoD4X-2d2d2d">
@@ -46,9 +42,11 @@ folder.** Starting `iw3mp.exe` the usual way gives you the plain, untouched game
 - **Precise FPS limiter** with 75/150/225 presets and the classic 125/250/333 caps, plus a low-latency mode
 - **Customizable FPS counter** with any installed font, your own PNG background, outline, shadow, frame-time graph and a *Sticky FPS* mode for CodJumper
 - **Load any map with any mod**, usermaps included, with loading-screen previews and the mod's own game modes
+- **Play with bots** that find their way around any map, custom ones included, fight, work as a team and play the objective
+- **Host your own games** for friends with an invite code, or put them on the public server list
 - **Server browser** with favorites and recent servers that remember names, maps and modes
-- **Controller support** for almost any gamepad through SDL3
-- **Replacement HUD**: sharper, fully customizable ammo, minimap, crosshair, kill feed, scoreboard, XP bar and more, laid out with an on-screen editor
+- **Controller support** for almost any gamepad through SDL3, with matching button prompts on the replacement HUD
+- **Replacement HUD**: sharper, fully customizable ammo, minimap, crosshair, kill feed, scoreboard, killcam, XP bar and more, laid out with an on-screen editor
 - **Replacement console** with colors, search, history and Tab completion for every command and dvar, plus a searchable **chat log**
 - **CodJumper tools**: speedometer, jump stats, key display, a clock with splits, a loads counter and a CGaz strafe helper
 - **Panel themes**, from the classic olive to Midnight, Crimson or OLED black
@@ -83,6 +81,7 @@ your current installation. Your settings and profiles are kept.
 | Tab | What you can do |
 |---|---|
 | **Play** | Choose multiplayer, singleplayer or iw3sp_mod. Pick a mod, map and game mode (a mod's own modes, such as CodJumper's `cj`, are read from its files). See the map's loading-screen preview, or start vanilla. |
+| **Bots** | Start a local match with bots. Pick the mod, map, mode, difficulty, teams and match options. |
 | **Servers** | Browse CoD4X servers with filters and sorting. Keep favorites. See the last 10 servers you joined from any browser, with their remembered name, map, mode and players. |
 | **Maps & mods** | See your usermaps and mods with sizes. Find broken downloads. Delete to the Recycle Bin. |
 
@@ -142,6 +141,8 @@ switching one off brings the game's own version straight back.
 - **Score + timer**: your side's score against theirs (or against the leader in free-for-all) with the time left
 - **Scoreboard**: a cleaner Tab scoreboard with mode, map name (the proper name, such as Winter Crash), time left and team totals, and score, kills, assists, deaths and ping for each player, with your row highlighted. Works with CoD4X's scoreboard and at the end of the round, and never shows over menus.
 - **XP bar**: progress through your level, with level numbers at each end and optional XP numbers
+- **Killcam**: laid out like the game's, with who killed you and the weapon added. The red bars' height, color and opacity are up to you, or use a compact panel or thin bars instead. **Preview the killcam** shows it while you set it up.
+- **Controller buttons**: Xbox, PlayStation or Switch buttons instead of keys, following what you're playing with, or always the ones you pick
 - **Kill feed**: who killed who with the weapon's icon, newest at the bottom, teammates and enemies in their own colors and your kills outlined. Lines, how long they stay and the icon size are up to you.
 - **Equipment**: night vision, C4, claymores, RPG and killstreak icons in a clean row, with the key each is bound to and the ammo left, highlighted while in use (night vision on, holding the RPG...)
 - **One font for the whole HUD** (any installed font), or a different one per piece
@@ -152,7 +153,7 @@ switching one off brings the game's own version straight back.
 - **HUD looks**: export and import whole HUD setups as shareable `.ini` files
 - **Per-mod HUD settings** that switch automatically with the running mod
 - **Keep the HUD up**: pieces stay on screen instead of fading out after a few seconds like the game's
-- Hides instantly when you pause, and in killcams, while dead and (optionally) in hardcore, like the game's own HUD
+- Hides instantly when you pause, during killcams (apart from the killcam piece), while dead and (optionally) in hardcore, like the game's own HUD
 
 **For CodJumpers** (off by default, shown in hardcore too):
 - **Speedometer**: horizontal speed in units per second with a speed bar, plus your peak and best
@@ -190,6 +191,8 @@ switching one off brings the game's own version straight back.
 ### Controller
 - Any controller SDL3 supports (Xbox, PlayStation, Switch Pro, generic) works as mouse and keyboard
 - Sensitivity, response curve, deadzone and remappable buttons
+- Hold reload to use, like on consoles: pick up weapons, plant, defuse and skip killcams
+- PS4 and PS5 touchpads can work as a mouse, in menus or everywhere: press to click, two fingers to right-click or scroll
 - Defaults: **RB** throws a frag (`G`), **LB** throws a special grenade (`4`)
 
 ### Game options
@@ -215,8 +218,16 @@ switching one off brings the game's own version straight back.
 - **Profiles**: save and load named sets of settings: display, image, screen effects, graphics, HUD, FPS, audio, controller, hotkeys, panel, console and more
 - **Unsaved changes warning**: when your settings differ from the profile you're using, the panel shows it with **Save** and **Discard** buttons, and loading another profile asks first
 - **Friends**: add friends straight from the list of players on your server (Servers > Players here), or from a server's player list before you join. See where they're playing, and get told when they come online.
-- **Play with friends**: host a game from the panel (map, mod, mode, password, players). It opens your router's port (UPnP), lists the internet, LAN and VPN addresses friends can use, and makes a short invite code. Friends paste the code to join.
+- **Play with friends**: host a game from the panel (map, mod, mode, password, up to 32 players). It opens your router's port (UPnP), lists the internet, LAN and VPN addresses friends can use, and makes a short invite code. Friends paste the code to join.
+- **Public servers**: put the game you're hosting on the public server list (or type `host_public 1` in the console while hosting). Everybody can see a listed server's address, so the page explains how to keep your home one private
+- **Play with bots**: a local match with up to 23 bots, on stock or custom maps. No mod needed, but you can pick one
+  - They find their way around any map, react to what they see and hear, work with their team, throw grenades, use killstreaks and play the objective, bombs included
+  - Four difficulties (Recruit, Regular, Hardened, Veteran), or fine-tune skill, mixed skill, movement and aggression
+  - Normal, Hardcore or Old School rules, team sizes, weapon limits, a respawn wait, no time or score limit, cheats, and target practice
+  - Change anything during the match in the panel or the console (`bot_difficulty`, `bot_count`, `bot_weapons`...)
+  - Names come from `Cod4QoL\bots.txt`. XP and stats aren't saved
 - **Classes**: save your create-a-class setups (per mod) and put them back in any custom slot
+- **Unlock everything** in the Cod4QoL mod that custom maps run in: every rank, weapon, attachment, camo, perk and challenge. Switch it off to get your own progress back. The normal game and other mods aren't touched
 - **Playtime**: this session and in total, in the panel and the launcher
 - **Per-mod settings**: pick a profile for each mod (and one for no mod) and it loads by itself whenever that mod is running. The game starts with the last settings you used, or your no-mod profile if you set one
 - **Update check**: the launcher tells you when a newer release is on GitHub
@@ -255,6 +266,10 @@ Everything lives in the `Cod4QoL\` folder next to the launcher:
 | `crosshairs\` | PNG crosshairs |
 | `icons\` | Your own compass icons (`<icon name>.png`) |
 | `chat\` | Chat logs, one file per day |
+| `bots.txt` | Names for bots, one per line |
+| `classes.ini` | Your saved create-a-class setups |
+| `unlock_backup_<profile>.bin` | Your own progress while **Unlock everything** is on. Don't delete it |
+| `nav\` | Maps the bots have learned (safe to delete) |
 | `maps\` | Your own minimap pictures (`<mapname>.png`) |
 | `console\` | Saved console output |
 | `console_history.txt` | Your console command history |
@@ -268,6 +283,8 @@ custom map without choosing a mod, because CoD4 refuses to load usermaps unless 
 - **CoD4X updates:** if CoD4X updates itself and restarts the game, the restarted copy won't have Cod4QoL. Start it from the launcher again.
 - **Menu frame rate:** the main menu may stay around 60 FPS regardless of the cap. In-game FPS is not affected.
 - **Replacement HUD and mods:** the replacement HUD is built around the stock HUD. Mods that replace the HUD with their own may show both, or hide pieces the replacement relies on. Switch off any piece that misbehaves and the game's version comes straight back, or give that mod its own HUD settings.
+- **Bots and mods:** bots work in mods that keep the game's own teams and classes. Mods that replace those, or that bring their own bots, may not get along with them.
+- **Public server list:** this is the game's original list. CoD4X's own list only takes its dedicated servers. Your port has to be reachable from the internet, and it can take a few minutes to show up.
 - **Master servers:** if the CoD4X master servers don't answer, the browser falls back to the game's own cached server list.
 
 ## FAQ
