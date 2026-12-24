@@ -6,10 +6,14 @@
 </p>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-1.7-6aa84f">
+  <img alt="Version" src="https://img.shields.io/badge/version-1.8-6aa84f">
   <img alt="Platform" src="https://img.shields.io/badge/platform-Windows-0078d6">
   <img alt="Architecture" src="https://img.shields.io/badge/arch-x86%20(32--bit)-555">
   <img alt="Game" src="https://img.shields.io/badge/CoD4-1.7%20%2B%20CoD4X-2d2d2d">
+</p>
+
+<p align="center">
+  <a href="https://github.com/Cod4QoL/Cod4QoL/releases/latest"><b>Download Latest Version</b></a>
 </p>
 
 ---
@@ -43,9 +47,9 @@ folder.** Starting `iw3mp.exe` the usual way gives you the plain, untouched game
 - **Customizable FPS counter** with any installed font, your own PNG background, outline, shadow, frame-time graph and a *Sticky FPS* mode for CodJumper
 - **Load any map with any mod**, usermaps included, with loading-screen previews and the mod's own game modes
 - **Play with bots** that find their way around any map, custom ones included, fight, work as a team and play the objective
-- **Host your own games** for friends with an invite code, or put them on the public server list
+- **Run your own server** in its own window, with a map rotation, bots that fill empty places, and kick and ban. Or host right from your game with an invite code
 - **Server browser** with favorites and recent servers that remember names, maps and modes
-- **Controller support** for almost any gamepad through SDL3, with matching button prompts on the replacement HUD
+- **Controller support** for almost any gamepad through SDL3, with console-style menus and matching button prompts
 - **Replacement HUD**: sharper, fully customizable ammo, minimap, crosshair, kill feed, scoreboard, killcam, XP bar and more, laid out with an on-screen editor
 - **Replacement console** with colors, search, history and Tab completion for every command and dvar, plus a searchable **chat log**
 - **CodJumper tools**: speedometer, jump stats, key display, a clock with splits, a loads counter and a CGaz strafe helper
@@ -55,7 +59,7 @@ folder.** Starting `iw3mp.exe` the usual way gives you the plain, untouched game
 
 ## Installation
 
-1. Download the latest release and extract it anywhere. You need **both** items, side by side:
+1. [Download the latest release](https://github.com/Cod4QoL/Cod4QoL/releases/latest) and extract it anywhere. You need **both** items, side by side:
 
    ```
    Cod4QoL.exe        the launcher
@@ -82,8 +86,11 @@ your current installation. Your settings and profiles are kept.
 |---|---|
 | **Play** | Choose multiplayer, singleplayer or iw3sp_mod. Pick a mod, map and game mode (a mod's own modes, such as CodJumper's `cj`, are read from its files). See the map's loading-screen preview, or start vanilla. |
 | **Bots** | Start a local match with bots. Pick the mod, map, mode, difficulty, teams and match options. |
+| **Host** | Run a server of your own, without the game open: maps, modes, rules, bots and password, saved as setups. |
 | **Servers** | Browse CoD4X servers with filters and sorting. Keep favorites. See the last 10 servers you joined from any browser, with their remembered name, map, mode and players. |
 | **Maps & mods** | See your usermaps and mods with sizes. Find broken downloads. Delete to the Recycle Bin. |
+
+It works with a controller too: LB/RB (L1/R1) change the tab, the triggers switch between the server lists, and a keyboard comes up for text boxes.
 
 Join a server straight from the command line:
 
@@ -106,6 +113,7 @@ Press the key under **Esc** (`~`) to open the Cod4QoL console.
 - **Render scale 50–200%**: AMD FSR 1 or bicubic upscaling below 100%, supersampled downscaling above 100%
 - Low-latency mode that keeps the CPU from running ahead of the GPU
 - Maximize / restore button next to the panel's X (or double-click the title bar)
+- **Mouse cursors**: arrow, pointer, dot, circle, cross or your own PNG (`Cod4QoL\cursors`) in the game's menus and the panel, in any size and color
 - **Panel themes**: Olive, Light, Midnight, Graphite, Crimson, Amber, Violet, Arctic and OLED black, with your own accent color, panel opacity and corner rounding
 - **Main menu** button: leaves the server and returns to the main menu with no mod loaded, for when a server or mod leaves the game stuck
 - **Servers** and **Maps & mods** right under it
@@ -116,9 +124,11 @@ Press the key under **Esc** (`~`) to open the Cod4QoL console.
 - **Screen effects**: color looks (warm, cold, vivid, faded, black and white, sepia, night) with a strength slider, vignette and film grain
 
 ### Graphics
-- Presets from Low to Extreme, plus **Competitive** (clear visibility: no depth of field, glow, distortion, smoke clouds or shadows, with sharp textures) and **Max FPS**
+- Presets from Low to Extreme, plus **Competitive** (clear visibility: no depth of field, glow, distortion, smoke clouds or shadows, with sharp textures), **Smooth** (for maps that lag) and **Max FPS**
 - Detail sliders for LOD distance, textures, shadows and effects. Each slider says which direction looks better.
 - More options: ragdolls, blood, normal maps, soft particles, dynamic lights, showing your weapon, MSAA and VSync
+- Settings for one map only, for the maps that need them
+- Warns about settings that cost a lot of FPS on detailed maps, and fixes them with a click
 - Ranges come live from the engine. Cheat-protected settings are shown as locked and unlock when the server allows cheats.
 
 ### View / FOV
@@ -139,9 +149,10 @@ switching one off brings the game's own version straight back.
 - **Crosshair**: lines, lines + dot, dot, circle, T, or **your own PNG** (`Cod4QoL\crosshairs`). It opens up with the game's spread, changes color over enemies, and only shows when the game shows its own (never while aiming down sights, in menus or during the pre-match countdown).
 - **Hitmarker** and **damage direction** indicators that appear and fade like the game's
 - **Score + timer**: your side's score against theirs (or against the leader in free-for-all) with the time left
-- **Scoreboard**: a cleaner Tab scoreboard with mode, map name (the proper name, such as Winter Crash), time left and team totals, and score, kills, assists, deaths and ping for each player, with your row highlighted. Works with CoD4X's scoreboard and at the end of the round, and never shows over menus.
+- **Scoreboard**: a cleaner Tab scoreboard with mode, map name (the proper name, such as Winter Crash), time left and team totals, and score, kills, assists, deaths and ping for each player, with your row highlighted. Works with CoD4X's scoreboard and at the end of the round, and never shows over menus. Long player lists scroll with the mouse wheel or the right stick.
 - **XP bar**: progress through your level, with level numbers at each end and optional XP numbers
 - **Killcam**: laid out like the game's, with who killed you and the weapon added. The red bars' height, color and opacity are up to you, or use a compact panel or thin bars instead. **Preview the killcam** shows it while you set it up.
+- **Players Online**: how many people are on the servers right now (bots not counted), on the main multiplayer screen only
 - **Controller buttons**: Xbox, PlayStation or Switch buttons instead of keys, following what you're playing with, or always the ones you pick
 - **Kill feed**: who killed who with the weapon's icon, newest at the bottom, teammates and enemies in their own colors and your kills outlined. Lines, how long they stay and the icon size are up to you.
 - **Equipment**: night vision, C4, claymores, RPG and killstreak icons in a clean row, with the key each is bound to and the ammo left, highlighted while in use (night vision on, holding the RPG...)
@@ -181,6 +192,9 @@ switching one off brings the game's own version straight back.
 ### Maps & mods
 - Start any stock map or usermap with any mod and its game modes
 - Loading-screen previews
+- Tells you when a custom map needs a certain mod, and picks it with a click
+- Tells you when a mod can't run a map on your PC because it's only the copy servers hand out to players
+- More room for big mods, which could run into the game's limit of 1000 models while a map loads (needs CoD4X)
 - Switching to a different mod restarts the game straight into the map, because CoD4 only reads `fs_game` at startup
 
 ### Servers
@@ -190,10 +204,17 @@ switching one off brings the game's own version straight back.
 
 ### Controller
 - Any controller SDL3 supports (Xbox, PlayStation, Switch Pro, generic) works as mouse and keyboard
+- Or, as a second method, as an **Xbox controller (XInput)**: in multiplayer the sticks go straight into the game, so you turn without the mouse. In singleplayer, mods that support controllers see any controller as an Xbox one
 - Sensitivity, response curve, deadzone and remappable buttons
-- Hold reload to use, like on consoles: pick up weapons, plant, defuse and skip killcams
+- Hold reload to use, like on consoles: pick up weapons, plant, defuse and skip killcams. Double-tap it to set off C4
+- Tap the crouch button to crouch, hold it to go prone
+- Press the scoreboard button to open the scoreboard, press it again to close it
+- Keeps working while another window is in front, for example on a second screen (multiplayer)
+- **Console-style menus**: jump from option to option with the d-pad or stick, with the select and back buttons shown next to them, and through lists of servers and maps row by row. If you'd rather point, the right stick and touchpad can work as a mouse there, in every menu or only the server list. Works in the game's menus and the Cod4QoL panel, which any button you pick can open
+- The game's own messages show your controller's buttons instead of keys
 - PS4 and PS5 touchpads can work as a mouse, in menus or everywhere: press to click, two fingers to right-click or scroll
-- Defaults: **RB** throws a frag (`G`), **LB** throws a special grenade (`4`)
+- Buttons follow the game's controls, whatever keys you use, and a check shows what isn't on your controller yet
+- Rumble when you shoot, get hit or are near an explosion
 
 ### Game options
 - Player name, mouse sensitivity, invert, acceleration and volume
@@ -218,15 +239,18 @@ switching one off brings the game's own version straight back.
 - **Profiles**: save and load named sets of settings: display, image, screen effects, graphics, HUD, FPS, audio, controller, hotkeys, panel, console and more
 - **Unsaved changes warning**: when your settings differ from the profile you're using, the panel shows it with **Save** and **Discard** buttons, and loading another profile asks first
 - **Friends**: add friends straight from the list of players on your server (Servers > Players here), or from a server's player list before you join. See where they're playing, and get told when they come online.
-- **Play with friends**: host a game from the panel (map, mod, mode, password, up to 32 players). It opens your router's port (UPnP), lists the internet, LAN and VPN addresses friends can use, and makes a short invite code. Friends paste the code to join.
+- **Play with friends**: host in your game or start a server in its own window (maps, mod, modes, password, up to 64 players). It opens your router's port (UPnP), lists the internet, LAN and VPN addresses friends can use, and makes a short invite code. Friends paste the code to join.
+- **Your own server**: runs next to your game and stays up when you leave. Its window shows who's playing and has messages, kick, ban, map changes, a console and invites. It can sit in the tray, start again after a crash and start with Windows.
+- **Extras** for your server, your game with friends or a match with bots: killcams, killstreak rewards, fall damage, headshots only, bottomless magazines, health, healing, player speed, jump height, gravity, sprint time, respawn delay and friendly fire
+- **Bots with friends**: bots fill the empty places in anything you host and make way as people join
 - **Public servers**: put the game you're hosting on the public server list (or type `host_public 1` in the console while hosting). Everybody can see a listed server's address, so the page explains how to keep your home one private
-- **Play with bots**: a local match with up to 23 bots, on stock or custom maps. No mod needed, but you can pick one
+- **Play with bots**: a local match with up to 63 bots, on stock or custom maps. More than 23 can make the game lag, and get too crowded on small maps. No mod needed, but you can pick one
   - They find their way around any map, react to what they see and hear, work with their team, throw grenades, use killstreaks and play the objective, bombs included
-  - Four difficulties (Recruit, Regular, Hardened, Veteran), or fine-tune skill, mixed skill, movement and aggression
+  - Four difficulties (Recruit, Regular, Hardened, Veteran), or fine-tune skill, mixed skill, movement, aggression and how well they do at long range
   - Normal, Hardcore or Old School rules, team sizes, weapon limits, a respawn wait, no time or score limit, cheats, and target practice
   - Change anything during the match in the panel or the console (`bot_difficulty`, `bot_count`, `bot_weapons`...)
   - Names come from `Cod4QoL\bots.txt`. XP and stats aren't saved
-- **Classes**: save your create-a-class setups (per mod) and put them back in any custom slot
+- **Classes**: save your create-a-class setups (per mod) and put them back in any custom slot, or copy your normal classes into the Cod4QoL mod that custom maps run in
 - **Unlock everything** in the Cod4QoL mod that custom maps run in: every rank, weapon, attachment, camo, perk and challenge. Switch it off to get your own progress back. The normal game and other mods aren't touched
 - **Playtime**: this session and in total, in the panel and the launcher
 - **Per-mod settings**: pick a profile for each mod (and one for no mod) and it loads by itself whenever that mod is running. The game starts with the last settings you used, or your no-mod profile if you set one
@@ -264,9 +288,12 @@ Everything lives in the `Cod4QoL\` folder next to the launcher:
 | `hud\` | Exported HUD looks |
 | `backgrounds\` | Pictures for the FPS counter background |
 | `crosshairs\` | PNG crosshairs |
+| `cursors\` | PNG mouse cursors |
 | `icons\` | Your own compass icons (`<icon name>.png`) |
 | `chat\` | Chat logs, one file per day |
 | `bots.txt` | Names for bots, one per line |
+| `servers.ini` | The servers you host. Passwords are in it, so don't share it |
+| `bans.txt` | Addresses banned from the servers you host |
 | `classes.ini` | Your saved create-a-class setups |
 | `unlock_backup_<profile>.bin` | Your own progress while **Unlock everything** is on. Don't delete it |
 | `nav\` | Maps the bots have learned (safe to delete) |
@@ -281,9 +308,10 @@ custom map without choosing a mod, because CoD4 refuses to load usermaps unless 
 
 - **Anti-cheat and server rules:** Cod4QoL is client-side and doesn't change gameplay, but it does load a DLL into the game. Test offline or on a private server first, and check the rules of the servers you play on. Some servers may consider a high FOV or changed gun position to be cheating; cheat-protected settings stay locked unless the server allows them.
 - **CoD4X updates:** if CoD4X updates itself and restarts the game, the restarted copy won't have Cod4QoL. Start it from the launcher again.
-- **Menu frame rate:** the main menu may stay around 60 FPS regardless of the cap. In-game FPS is not affected.
+- **Menu frame rate:** menus are left to the game and may stay around 60 FPS regardless of the cap. In-game FPS is not affected.
 - **Replacement HUD and mods:** the replacement HUD is built around the stock HUD. Mods that replace the HUD with their own may show both, or hide pieces the replacement relies on. Switch off any piece that misbehaves and the game's version comes straight back, or give that mod its own HUD settings.
 - **Bots and mods:** bots work in mods that keep the game's own teams and classes. Mods that replace those, or that bring their own bots, may not get along with them.
+- **Your own server:** it runs on your PC, so it's up only while the PC is. If CoD4X asks about an update when the server starts, answer that first.
 - **Public server list:** this is the game's original list. CoD4X's own list only takes its dedicated servers. Your port has to be reachable from the internet, and it can take a few minutes to show up.
 - **Master servers:** if the CoD4X master servers don't answer, the browser falls back to the game's own cached server list.
 
