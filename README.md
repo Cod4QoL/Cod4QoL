@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-1.9-6aa84f">
+  <img alt="Version" src="https://img.shields.io/badge/version-2.0-6aa84f">
   <img alt="Platform" src="https://img.shields.io/badge/platform-Windows-0078d6">
   <img alt="Architecture" src="https://img.shields.io/badge/arch-x86%20(32--bit)-555">
   <img alt="Game" src="https://img.shields.io/badge/CoD4-1.7%20%2B%20CoD4X-2d2d2d">
@@ -14,6 +14,10 @@
 
 <p align="center">
   <a href="https://github.com/Cod4QoL/Cod4QoL/releases/latest"><b>Download Latest Version</b></a>
+</p>
+
+<p align="center">
+  Questions, bugs or ideas? Reach out to <b>cod4dude</b> on Discord.
 </p>
 
 ---
@@ -323,7 +327,7 @@ is needed, and people who join your server don't need anything either. They can'
 
 | Mode | How it goes |
 |---|---|
-| **Infected** | Everybody survives until the countdown runs out. Then one player is infected, and whoever he gets joins him. The infected have a knife, a throwing knife (hold the frag grenade key to aim, let go to throw, walk over it to get it back) and a tactical insertion (special grenade key). Survive for five minutes, or infect everybody |
+| **Infected** | Everybody survives until the countdown runs out. Then one player is infected, and whoever he gets joins him. The infected have a knife, a throwing knife (hold the frag grenade key to aim, let go to throw, walk over it to get it back), and a tactical insertion (special grenade key). Survivors have a stun grenade. No guns for the infected: whatever they get hold of is taken away. Survive for five minutes, or infect everybody |
 | **Gun Game** | A kill with every weapon on the list, in order. Getting knifed or killing yourself costs you one. Five lists, or make your own |
 | **Kill Confirmed** | Team Deathmatch in which only the dog tags count: a pair of metal tags that turns round where a player fell. Yellow ones are the enemy's: pick them up to confirm the kill. Red ones are your own side's: pick them up to deny it |
 | **One in the Chamber** | One bullet that always kills, three lives, and another bullet for every kill |
