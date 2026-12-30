@@ -23,7 +23,7 @@ launcher (`Cod4QoL.exe`) that starts the game and loads an in-game panel. **Noth
 folder.** Starting `iw3mp.exe` the usual way gives you the plain, untouched game.
 
 <p align="center">
-  <img alt="Cod4QoL in game with the replacement HUD: minimap, crosshair, score, equipment, XP bar and ammo" src="mainscreenshot.png" width="900">
+  <img alt="Cod4QoL in game with the replacement HUD: minimap, crosshair, score, equipment, XP bar and ammo" src="preview.png" width="900">
 </p>
 
 ## Contents
